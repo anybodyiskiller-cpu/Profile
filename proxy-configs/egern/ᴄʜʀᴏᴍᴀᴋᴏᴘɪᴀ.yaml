@@ -1,0 +1,854 @@
+ipv6: false
+allow_external_connections: true
+vif_only: false
+hide_vpn_icon: true
+hijack_dns:
+- 8.8.8.8:53
+- 8.8.4.4:53
+geoip_db_url: https://github.com/Hackl0us/GeoIP2-CN/raw/release/Country.mmdb
+proxy_latency_test_url: http://www.google.com/generate_204
+direct_latency_test_url: http://www.baidu.com
+compat_route: false
+include_all_networks: false
+include_apns: true
+include_cellular_services: true
+include_local_networks: true
+vif_excluded_routes:
+- 239.255.255.250/32
+dns:
+  upstreams:
+    default:
+    - 223.5.5.5
+    - 119.29.29.29
+    - 223.6.6.6
+    - system
+    secure:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  forward:
+  - domain_wildcard:
+      match: epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+      value: 208.54.36.131
+  - domain_wildcard:
+      match: ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+      value: 208.54.2.99
+  - domain_wildcard:
+      match: ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
+      value: 208.54.49.131
+bypass_tunnel_proxy:
+- 127.0.0.1
+- 10.0.0.0/8
+- 172.16.0.0/12
+- 100.64.0.0/10
+- 17.0.0.0/8
+- localhost
+- '*.local'
+- '*.crashlytics.com'
+- seed-sequoia.siri.apple.com
+- sequoia.apple.com
+real_ip_domains:
+- '*.srv.nintendo.net'
+- '*.stun.playstation.net'
+- xbox.*.microsoft.com
+- '*.xboxlive.com*.srv.nintendo.net'
+- '*.stun.playstation.net'
+- xbox.*.microsoft.com
+- '*.xboxlive.com'
+- '*.battlenet.com.cn'
+- '*.battlenet.com'
+- '*.blzstatic.cn'
+- '*.battle.net'
+proxies:
+- anytls:
+    name: AnyTLS
+    server: 179.255.143.69
+    port: 8443
+    password:
+    sni: community.apple.com
+    tfo: false
+    udp_relay: true
+    skip_tls_verify: true
+- tailscale:
+    name: R5C
+    interactive_login: true
+    derp_only: false
+    auto_add_magic_dns_rule: true
+    prefer_ipv6: false
+policy_groups:
+- external:
+    name: ʟɪᴀɴɢxɪɴʏᴜɴ
+    type: smart
+    urls:
+    - https://7777699.xyz/api/v1/owo?OwO=96d8338b8c200488abbe54c91c3fc646
+    filter: ^(?!.*(?:剩余流量|距离下次重置剩余|套餐到期)).*
+    update_interval: 0
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/liangxinyun1.png
+    hidden: false
+- select:
+    name: ᴘʀᴏxʏ
+    policies:
+    - ᴊᴀᴘᴀɴ
+    - ʜᴏɴɢᴋᴏɴɢ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - DIRECT
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/proxy.png
+    hidden: false
+- select:
+    name: ʀᴇᴍᴏᴛᴇ
+    policies:
+    - R5C
+    - DIRECT
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/tailscale.png
+    hidden: false
+- select:
+    name: ɪɴꜱᴛᴀɢʀᴀᴍ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    flatten: false
+    filter: (🇯🇵|日本|Japan|JP|🇸🇬|新加坡|Singapore|SG)
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/instagram.PNG
+    hidden: false
+- select:
+    name: ᴛᴠ
+    policies:
+    - DIRECT
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/tv.png
+    hidden: false
+- select:
+    name: ᴀᴘᴘʟᴇ
+    policies:
+    - DIRECT
+    - ᴊᴀᴘᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ʜᴏɴɢᴋᴏɴɢ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/appstore.png
+    hidden: false
+- select:
+    name: ɢᴏᴏɢʟᴇ
+    policies:
+    - ᴊᴀᴘᴀɴ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - sɪɴɢᴀᴘᴏʀᴇ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/google.png
+    hidden: false
+- select:
+    name: ʏᴏᴜᴛᴜʙᴇ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ᴍᴀᴄᴀᴏ
+    - ᴛᴀɪᴡᴀɴ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/youtube.png
+    hidden: false
+- select:
+    name: ꜱᴘᴏᴛɪꜰʏ
+    policies:
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ɴᴇᴡ ᴢᴇᴀʟᴀɴᴅ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - DIRECT
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/spotify.png
+    hidden: false
+- select:
+    name: ɴᴇᴛғʟɪx
+    policies:
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ʜᴏɴɢᴋᴏɴɢ
+    - ᴛᴀɪᴡᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - DIRECT
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/netflix.png
+    hidden: false
+- smart:
+    name: ᴀᴘᴛᴠ
+    policies:
+    - DIRECT
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ᴊᴀᴘᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴋᴏʀᴇᴀ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/aptv.png
+    hidden: false
+- select:
+    name: ᴜʜᴅ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - DIRECT
+    filter: JP|日本|Japan|日
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/UHD1.PNG
+    hidden: false
+- select:
+    name: ᴅɪsɴᴇʏ+
+    policies:
+    - ʜᴏɴɢᴋᴏɴɢ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - ᴛᴀɪᴡᴀɴ
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/disney.PNG
+    hidden: false
+- select:
+    name: ᴅɪꜱᴄᴏʀᴅ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/discord.png
+    hidden: false
+- select:
+    name: ᴛɪᴋᴛᴏᴋ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - DIRECT
+    flatten: false
+    filter: (新加坡|英国|美国|日本).*(1x|2x)
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/tiktokpro.png
+    hidden: false
+- select:
+    name: ᴅᴏᴜʏɪɴ
+    policies:
+    - DIRECT
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ᴊᴀᴘᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/tiktok.png
+    hidden: false
+- select:
+    name: ᴛᴡɪᴛᴄʜ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/twitch.png
+    hidden: false
+- select:
+    name: ᴛᴇʟᴇɢʀᴀᴍ
+    policies:
+    - ᴊᴀᴘᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/telegram.png
+    hidden: false
+- select:
+    name: ʀᴇᴅ ɴᴏᴛᴇ
+    policies:
+    - DIRECT
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/xiaohongshu.png
+    hidden: false
+- select:
+    name: ꜱʜᴏᴘ
+    policies:
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ᴊᴀᴘᴀɴ
+    - DIRECT
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/shop.png
+    hidden: false
+- select:
+    name: ᴡᴇᴄʜᴀᴛ
+    policies:
+    - DIRECT
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ʜᴏɴɢᴋᴏɴɢ
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/wechat.png
+    hidden: false
+- select:
+    name: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+    policies:
+    - DIRECT
+    - ʜᴏɴɢᴋᴏɴɢ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - ᴛᴀɪᴡᴀɴ
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/playstation%20gta.png
+    hidden: false
+- select:
+    name: ɪɴᴛᴇʟʟɪɢᴇɴᴄᴇ
+    policies:
+    - AnyTLS
+    - ᴊᴀᴘᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/siri%20ai.png
+    hidden: false
+- select:
+    name: x
+    policies:
+    - AnyTLS
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴜᴋʀᴀɪɴᴇ
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/x.png
+    hidden: false
+- select:
+    name: ꜱᴘᴇᴇᴅᴛᴇꜱᴛ
+    policies:
+    - DIRECT
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/speetest.png
+    hidden: false
+- select:
+    name: ɢɪᴛʜᴜʙ
+    policies:
+    - ᴊᴀᴘᴀɴ
+    - sɪɴɢᴀᴘᴏʀᴇ
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/github.png
+    hidden: false
+- select:
+    name: ꜰɪɴᴀʟ
+    policies:
+    - sɪɴɢᴀᴘᴏʀᴇ
+    - ᴊᴀᴘᴀɴ
+    - ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    - ʜᴏɴɢᴋᴏɴɢ
+    - DIRECT
+    flatten: false
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/proxy3.png
+    hidden: false
+- smart:
+    name: ʜᴏɴɢᴋᴏɴɢ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: (香港|Hong Kong|HK)(?!.*(5x|10x))
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/hong-kong.png
+    hidden: false
+- smart:
+    name: ᴛᴀɪᴡᴀɴ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: (🇨🇳)|(台)|(Tai)|(TW)
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/taiwan.png
+    hidden: false
+- smart:
+    name: ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: (🇺🇸|美国|USA|ᴜꜱ|US)(?!.*(5x|10x))
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/united-states.png
+    hidden: false
+- smart:
+    name: ᴊᴀᴘᴀɴ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: (日本|Japan|JP)(?!.*(5x|10x))
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/japan.png
+    hidden: false
+- smart:
+    name: sɪɴɢᴀᴘᴏʀᴇ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: (新加坡|Singapore|SG)(?!.*(5x|10x))
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/singapore.png
+    hidden: false
+    priorities:
+      流媒体: 1.0
+- smart:
+    name: ᴋᴏʀᴇᴀ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: 韩
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/south-korea.png
+    hidden: false
+- smart:
+    name: ᴍᴀᴄᴀᴏ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: 澳门
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/macao.png
+    hidden: false
+- smart:
+    name: ɴᴇᴡ ᴢᴇᴀʟᴀɴᴅ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: (🇳🇿|新西兰|NZ|New\s?Zealand)
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/new-zealand.png
+    hidden: false
+- smart:
+    name: ᴜᴋʀᴀɪɴᴇ
+    policies:
+    - ʟɪᴀɴɢxɪɴʏᴜɴ
+    flatten: true
+    filter: 乌克兰
+    icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/flags/ukraine.png
+    hidden: false
+rules:
+- rule_set:
+    name: ʜᴏᴍᴇ
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/Ponte.list
+    policy: ʀᴇᴍᴏᴛᴇ
+    disabled: false
+- rule_set:
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/APTV.list
+    policy: ᴀᴘᴛᴠ
+    disabled: false
+- cellular:
+    match: LTE
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/PersonalDirect.list
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/angellive.list
+    policy: sɪɴɢᴀᴘᴏʀᴇ
+- domain_suffix:
+    match: ip-api.com
+    policy: ɪɴꜱᴛᴀɢʀᴀᴍ
+- rule_set:
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/PornHub.list
+    policy: sɪɴɢᴀᴘᴏʀᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/AIGC.list
+    policy: ɪɴᴛᴇʟʟɪɢᴇɴᴄᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Tmdb/Tmdb.list
+    policy: ᴜʜᴅ
+- rule_set:
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/UHDSupport.list
+    policy: sɪɴɢᴀᴘᴏʀᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/anybodyiskiller-cpu/rules/refs/heads/main/UHD.list
+    policy: ᴜʜᴅ
+- domain_suffix:
+    match: amp-api.podcasts.apple.com
+    policy: ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+- domain:
+    match: api.stats.fm
+    policy: ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+- domain_suffix:
+    match: jiba-api.hee.ink
+    policy: ᴀᴘᴘʟᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Microsoft/Microsoft.list
+    policy: ᴘʀᴏxʏ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Tesla/Tesla.list
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitch/Twitch.list
+    policy: ᴛᴡɪᴛᴄʜ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Speedtest/Speedtest.list
+    policy: ꜱᴘᴇᴇᴅᴛᴇꜱᴛ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Amazon/Amazon.list
+    policy: ꜰɪɴᴀʟ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Shopify/Shopify.list
+    policy: ꜱʜᴏᴘ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Stripe/Stripe.list
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/GitHub/GitHub.list
+    policy: ɢɪᴛʜᴜʙ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Spotify/Spotify.list
+    policy: ꜱᴘᴏᴛɪꜰʏ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/SoundCloud/SoundCloud.list
+    policy: ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PayPal/PayPal.list
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+    policy: ʏᴏᴜᴛᴜʙᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Google/Google.list
+    policy: ɢᴏᴏɢʟᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/AppleTV/AppleTV.list
+    policy: ᴛᴠ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Apple/Apple_All_No_Resolve.list
+    policy: ᴀᴘᴘʟᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TikTok/TikTok.list
+    policy: ᴛɪᴋᴛᴏᴋ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Twitter/Twitter.list
+    policy: x
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Facebook/Facebook.list
+    policy: ɪɴꜱᴛᴀɢʀᴀᴍ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Telegram/Telegram.list
+    policy: ᴛᴇʟᴇɢʀᴀᴍ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Discord/Discord.list
+    policy: ᴅɪꜱᴄᴏʀᴅ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Reddit/Reddit.list
+    policy: ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/XiaoHongShu/XiaoHongShu.list
+    policy: ʀᴇᴅ ɴᴏᴛᴇ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/DouYin/DouYin.list
+    policy: ᴅᴏᴜʏɪɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/WeChat/WeChat.list
+    policy: ᴡᴇᴄʜᴀᴛ
+- domain_suffix:
+    match: capi.cashstar.com
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- domain_suffix:
+    match: sentry.cashstar.net
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- domain_suffix:
+    match: playstation.cashstar.com
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- domain_suffix:
+    match: notification.blackhawknetwork.com
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Epic/Epic.list
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PlayStation/PlayStation.list
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Steam/Steam.list
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Nintendo/Nintendo.list
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Sony/Sony.list
+    policy: ᴘʟᴀʏꜱᴛᴀᴛɪᴏɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Bahamut/Bahamut.list
+    policy: ᴛᴀɪᴡᴀɴ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/HBO/HBO.list
+    policy: ᴜɴɪᴛᴇᴅ sᴛᴀᴛᴇs
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Netflix/Netflix.list
+    policy: ɴᴇᴛғʟɪx
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Disney/Disney.list
+    policy: ᴅɪsɴᴇʏ+
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ChinaMedia/ChinaMedia.list
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
+    policy: ᴘʀᴏxʏ
+- rule_set:
+    match: https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo_surge.list
+    policy: REJECT
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Proxy/Proxy.list
+    policy: ᴘʀᴏxʏ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Proxy/Proxy_Domain.list
+    policy: ᴘʀᴏxʏ
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/China/China.list
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Download/Download.list
+    policy: DIRECT
+- ip_cidr:
+    match: 0.0.0.0/32
+    policy: REJECT
+    no_resolve: true
+- rule_set:
+    match: LAN
+    policy: DIRECT
+- geoip:
+    match: CN
+    policy: DIRECT
+    no_resolve: true
+- default:
+    policy: ꜰɪɴᴀʟ
+scriptings:
+- generic:
+    name: 网络诊断
+    script_url: https://raw.githubusercontent.com/lylywayr/NetWork-Module/refs/heads/main/Egern/%E7%BD%91%E7%BB%9C%E8%AF%8A%E6%96%AD%E9%9B%B7%E8%BE%BE/%E7%BD%91%E7%BB%9C%E8%AF%8A%E6%96%AD%E9%9B%B7%E8%BE%BE.js
+- generic:
+    name: 汇率
+    script_url: https://raw.githubusercontent.com/jadkg/egern/refs/heads/main/%E5%A4%9A%E5%9B%BD%E6%B1%87%E7%8E%87.js
+- generic:
+    name: 油价
+    script_url: https://raw.githubusercontent.com/jnlaoshu/MySelf/master/Egern/Widget/GasPrice.js
+- generic:
+    name: 网络信息面板
+    script_url: https://raw.githubusercontent.com/jnlaoshu/MySelf/master/Egern/Widget/NetRadar.js
+- generic:
+    name: 测速组件
+    script_url: https://raw.githubusercontent.com/BiaoerD/Enern-/main/NetSpeed_Widget_10s.js
+- generic:
+    name: 彩票
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.JS
+- generic:
+    name: 网络诊断雷达
+    script_url: https://raw.githubusercontent.com/xcgtb/Egern-Widgets/main/Network-Pro.js
+- generic:
+    name: IPPure
+    script_url: https://raw.githubusercontent.com/Bf0rest/Egern/refs/heads/main/Widget/IPPure-emoji.js
+    env:
+      GROUP: DMIT-US
+- schedule:
+    name: 捷停车
+    cron: 0 0 9 * * ?
+    script_url: https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jparking_sign.js
+    disabled: true
+- schedule:
+    name: 达美乐披萨
+    cron: 0 0 9 * * ?
+    script_url: https://gist.githubusercontent.com/Sliverkiss/6b4da0d367d13790a9fd1d928c82bdf8/raw/dlm.js
+    disabled: true
+- schedule:
+    name: 极氪汽车
+    cron: 0 0 9 * * ?
+    script_url: https://raw.githubusercontent.com/wf021325/qx/master/task/zeekr.js
+    disabled: true
+- schedule:
+    name: 亚朵酒店
+    cron: 0 0 9 * * ?
+    script_url: https://gist.githubusercontent.com/Sliverkiss/2e2093bfd5f524d58c8e90fed9beacfd/raw/e399523e428f3c173ec4b95c892725006c3128ff/adjd.js
+    disabled: false
+- schedule:
+    name: 华住会
+    cron: 0 0 9 * * ?
+    script_url: https://raw.githubusercontent.com/wf021325/qx/master/task/hzh.js
+    disabled: false
+- schedule:
+    name: 海底捞
+    cron: 0 0 9 * * ?
+    script_url: https://gist.githubusercontent.com/Sliverkiss/354e7994f9ee5cc9cc353b6aba320052/raw/hdl.js
+    env:
+      hdl_data: TOKEN_APP_9cadc79e-8f11-473f-89fb-a8f73f0e7350
+    disabled: false
+mitm:
+  ca_p12:
+  ca_passphrase:
+  hostnames:
+    includes:
+    - ms.jr.jd.com
+    - me-api.jd.com
+    - api.m.jd.com
+    - osg-open.sgcc.com.cn
+widgets:
+- name: 网络信息面板
+  script_name: 网络诊断
+  env:
+    YS: '0'
+    POLICY: ɪɴᴛᴇʟʟɪɢᴇɴᴄᴇ
+- name: 汇率
+  script_name: 汇率
+- name: 油价
+  script_name: 油价
+  env:
+    CITY: 嘉兴
+- name: 彩票
+  script_name: 彩票
+- name: 测速
+  script_name: 测速组件
+modules:
+- name: 闲鱼
+  url: https://egern.pages.dev/modules/fmz200/wool_scripts/Loon/plugin/split/partX/XianYu.yaml
+  enabled: true
+- name: VPS+服务器监控（液态玻璃版）
+  url: https://egern.pages.dev/modules/Kaemiel/Egern/vpsjiankong.yaml
+  enabled: false
+- name: 中国移动（Hark+仪表盘版）
+  url: https://egern.pages.dev/modules/zhaohantao1360-hash/Hark/china-mobile-hark-dash.yaml
+  env:
+    CM_PHONENUMBER: ''
+  enabled: true
+- name: 中国移动组件服务
+  url: https://raw.githubusercontent.com/ByteValley/NetTool/main/Surge/Module/Component/ChinaMobile.module
+  compat_arguments:
+    手机号码: ''
+  enabled: true
+- url: https://raw.githubusercontent.com/anybodyiskiller-cpu/Plugin/main/router.com.egern.yaml
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx
+  enabled: true
+- url: https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.yaml
+  enabled: true
+- url: https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/main/sub-traffic-hark-v2.yaml
+  env:
+    SUB1_URL: https://liangxin.xyz/api/v1/liangxin?OwO=bef506e2e0a6085777e9ce89d58ecb46
+    SUB1_NAME: 良心云
+    SUB1_RESET_DAY: '22'
+    SUB1_TOTAL_GB: '1000'
+    SUB2_URL: https://komari.anybodyiskiller.shop/traffic-sub/b72f1c8f8be77a91ba74e4e8f69741ce00009108240cedac/sub
+    SUB2_NAME: DMIT
+    SUB2_RESET_DAY: '9'
+    SUB2_TOTAL_GB: '1500'
+  enabled: false
+- url: https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/main/sub-traffic-hark-rings.yaml
+  env:
+    SUB1_URL: https://liangxin.xyz/api/v1/liangxin?OwO=bef506e2e0a6085777e9ce89d58ecb46
+    SUB1_NAME: 良心云
+    SUB1_RESET_DAY: '22'
+    SUB1_TOTAL_GB: '1000'
+    SUB2_URL: https://komari.anybodyiskiller.shop/traffic-sub/b72f1c8f8be77a91ba74e4e8f69741ce00009108240cedac/sub
+    SUB2_NAME: DMIT
+    SUB2_RESET_DAY: '9'
+    SUB2_TOTAL_GB: '1500'
+  enabled: true
+- url: https://raw.githubusercontent.com/ZLam/VPN/refs/heads/main/egern/widget/douban_ranking/douban-ranking.yaml
+  enabled: true
+- url: https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/main/sgcc-hark.yaml
+  env:
+    SGCC_USERNAME: ''
+    SGCC_PASSWORD: chenxi1118
+  enabled: true
+- url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partX/Xiaohongshu.sgmodule
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/xiaohongshu.png
+- url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partT/Twitter.sgmodule
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/x.png
+- url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partZ/ChinaMobile.sgmodule
+  enabled: false
+- url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partD/DJIStore.sgmodule
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/wechat.png
+- url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partT/top-widget.sgmodule
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/SF-Express_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/JD_Price.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Tieba_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Spotify_lyrics_translation.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx
+  enabled: true
+- url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/BiliComicsExchangePoints.sgmodule
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/bilibili.png
+- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/surge-loon-to-egern.yaml
+  enabled: true
+- url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/BiliComicsDailyBonus.sgmodule
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/bilibili.png
+- url: https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/spotify.png
+- url: https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/Moli-X/Resources/main/Loon/GetCookie.plugin
+  enabled: false
+- url: https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx
+  compat_arguments:
+    ScriptHub通知: 开启通知
+  enabled: true
+- url: https://raw.githubusercontent.com/DemoJameson/Loon.Plugins/main/trakt_simplified_chinese/trakt_simplified_chinese.sgmodule
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Reddit_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/HantingHotels_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/Damai_remove_ads.lpx
+  enabled: true
+- url: https://raw.githubusercontent.com/ByteValley/NetTool/refs/heads/main/Egern/Module/Component/12123.module
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/jiaoguan12123.png
+- url: https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx
+  enabled: true
+- url: https://kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx
+  compat_arguments:
+    MY: 'false'
+    DT: 'false'
+    FX: 'false'
+    PRGG: 'false'
+    PRRK: 'false'
+    PRDRD: 'false'
+    PRSCVPT: 'false'
+    PRST: 'false'
+    PRRR: 'false'
+    HMPR: 'false'
+    PRMST: 'false'
+    PRCN: 'false'
+  enabled: true
+- url: https://loonhub.wuyra.com/Lpx/REDnote_remove_ads.lpx
+  compat_arguments:
+    xhs_sticker: 'true'
+    PROXY: ʀᴇᴅ ɴᴏᴛᴇ
+  enabled: false
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E4%BA%AC%E4%B8%9C%E6%AF%94%E4%BB%B7.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/GoogleRewrite/Moore/GoogleRewrite.sgmodule
+  enabled: true
+  icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/google.png
+- url: https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.surge.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/ByteValley/NetTool/main/Surge/Module/Component/WSGW.module
+  enabled: true
+- url: https://raw.githubusercontent.com/ByteValley/NetTool/main/Surge/Module/Component/12123.module
+  enabled: false
+- url: https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.sgmodule
+  enabled: true
+- url: https://github.com/BiliUniverse/Redirect/releases/latest/download/BiliBili.Redirect.sgmodule
+  enabled: true
+- url: https://github.com/BiliUniverse/Global/releases/latest/download/BiliBili.Global.sgmodule
+  compat_arguments:
+    Proxies.HKG: ʜᴏɴɢᴋᴏɴɢ
+    Proxies.TWN: ᴛᴀɪᴡᴀɴ
+  enabled: false
+- url: https://github.com/NSRingo/TV/releases/latest/download/iRingo.TV.sgmodule
+  enabled: true
+- url: https://github.com/NSRingo/Maps/releases/latest/download/iRingo.Maps.sgmodule
+  enabled: true
+- url: https://github.com/NSRingo/LocationService/releases/latest/download/iRingo.LocationService.sgmodule
+  enabled: true
+- url: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule
+  enabled: true
+- url: https://github.com/DualSubs/Netflix/releases/latest/download/DualSubs.Netflix.sgmodule
+  enabled: true
+- url: https://github.com/DualSubs/Spotify/releases/latest/download/DualSubs.Spotify.sgmodule
+  enabled: true
+- url: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.sgmodule
+  compat_arguments:
+    Type: Translate
+  enabled: true
+- url: https://github.com/DualSubs/Universal/releases/latest/download/DualSubs.Universal.sgmodule
+  enabled: true
