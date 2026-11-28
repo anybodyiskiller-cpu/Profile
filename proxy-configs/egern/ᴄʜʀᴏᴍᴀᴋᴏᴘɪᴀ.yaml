@@ -79,7 +79,7 @@ policy_groups:
     name: ʟɪᴀɴɢxɪɴʏᴜɴ
     type: smart
     :
-    - https://7777699.xyz/api/v1/owo?OwO=96d8338b8c200488abbe54c91c3fc646
+    - https://7777699.xyz/api/v1/owo?OwO=
     filter: ^(?!.*(?:剩余流量|距离下次重置剩余|套餐到期)).*
     update_interval: 0
     icon: https://raw.githubusercontent.com/anybodyiskiller-cpu/icons-escapism/main/icons/liangxinyun1.png
@@ -624,7 +624,7 @@ scriptings:
 - schedule:
     name: 达美乐披萨
     cron: 0 0 9 * * ?
-    script_url: https://gist.githubusercontent.com/Sliverkiss/6b4da0d367d13790a9fd1d928c82bdf8/raw/dlm.js
+    script_url: https://gist.githubusercontent.com/Sliverkiss//raw/dlm.js
     disabled: true
 - schedule:
     name: 极氪汽车
@@ -634,7 +634,7 @@ scriptings:
 - schedule:
     name: 亚朵酒店
     cron: 0 0 9 * * ?
-    script_url: https://gist.githubusercontent.com/Sliverkiss/2e2093bfd5f524d58c8e90fed9beacfd/raw/e399523e428f3c173ec4b95c892725006c3128ff/adjd.js
+    script_url: https://gist.githubusercontent.com/Sliverkiss//raw/e399523e428f3c173ec4b95c892725006c3128ff/adjd.js
     disabled: false
 - schedule:
     name: 华住会
@@ -644,9 +644,9 @@ scriptings:
 - schedule:
     name: 海底捞
     cron: 0 0 9 * * ?
-    script_url: https://gist.githubusercontent.com/Sliverkiss/354e7994f9ee5cc9cc353b6aba320052/raw/hdl.js
+    script_url: https://gist.githubusercontent.com/Sliverkiss//raw/hdl.js
     env:
-      hdl_data: TOKEN_APP_9cadc79e-8f11-473f-89fb-a8f73f0e7350
+      hdl_data:
     disabled: false
 mitm:
   ca_p12:
@@ -683,12 +683,12 @@ modules:
 - name: 中国移动（Hark+仪表盘版）
   url: https://egern.pages.dev/modules/zhaohantao1360-hash/Hark/china-mobile-hark-dash.yaml
   env:
-    CM_PHONENUMBER: ''
+    CM_PHONENUMBER:
   enabled: true
 - name: 中国移动组件服务
   url: https://raw.githubusercontent.com/ByteValley/NetTool/main/Surge/Module/Component/ChinaMobile.module
   compat_arguments:
-    手机号码: ''
+    手机号码:
   enabled: true
 - url: https://raw.githubusercontent.com/anybodyiskiller-cpu/Plugin/main/router.com.egern.yaml
   enabled: true
@@ -700,22 +700,22 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/main/sub-traffic-hark-v2.yaml
   env:
-    SUB1_URL: https://liangxin.xyz/api/v1/liangxin?OwO=bef506e2e0a6085777e9ce89d58ecb46
+    SUB1_URL:
     SUB1_NAME: 良心云
     SUB1_RESET_DAY: '22'
     SUB1_TOTAL_GB: '1000'
-    SUB2_URL: https://komari.anybodyiskiller.shop/traffic-sub/b72f1c8f8be77a91ba74e4e8f69741ce00009108240cedac/sub
+    SUB2_URL:
     SUB2_NAME: DMIT
     SUB2_RESET_DAY: '9'
     SUB2_TOTAL_GB: '1500'
   enabled: false
 - url: https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/main/sub-traffic-hark-rings.yaml
   env:
-    SUB1_URL: https://liangxin.xyz/api/v1/liangxin?OwO=bef506e2e0a6085777e9ce89d58ecb46
+    SUB1_URL:
     SUB1_NAME: 良心云
     SUB1_RESET_DAY: '22'
     SUB1_TOTAL_GB: '1000'
-    SUB2_URL: https://komari.anybodyiskiller.shop/traffic-sub/b72f1c8f8be77a91ba74e4e8f69741ce00009108240cedac/sub
+    SUB2_URL:
     SUB2_NAME: DMIT
     SUB2_RESET_DAY: '9'
     SUB2_TOTAL_GB: '1500'
@@ -724,8 +724,8 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/zhaohantao1360-hash/Hark/main/sgcc-hark.yaml
   env:
-    SGCC_USERNAME: ''
-    SGCC_PASSWORD: chenxi1118
+    SGCC_USERNAME:
+    SGCC_PASSWORD:
   enabled: true
 - url: https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partX/Xiaohongshu.sgmodule
   enabled: true
