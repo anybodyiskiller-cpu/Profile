@@ -78,7 +78,7 @@ policy_groups:
 - external:
     name: ʟɪᴀɴɢxɪɴʏᴜɴ
     type: smart
-    urls:
+    :
     - https://7777699.xyz/api/v1/owo?OwO=96d8338b8c200488abbe54c91c3fc646
     filter: ^(?!.*(?:剩余流量|距离下次重置剩余|套餐到期)).*
     update_interval: 0
